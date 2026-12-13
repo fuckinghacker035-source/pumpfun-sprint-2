@@ -168,10 +168,6 @@ class BotState:
         for order in orders:
             self.pending[order["client_id"]] = PendingOrder(order, self.seq, self.slot)
 
-    def record_orders(self, orders):
-        for order in orders:
-            self.pending[order["client_id"]] = PendingOrder(order, self.seq, self.slot)
-
 
 def run(on_batch, on_hello=None, on_done=None):
     state = None
